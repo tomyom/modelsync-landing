@@ -1,17 +1,383 @@
 ---
-
+const title = "Renovate for AI Models | Never Miss a Model Update";
+const description = "Auto-detect new LLM releases and create PRs to upgrade your codebase. Like Dependabot, but for AI models.";
 ---
 
+<!DOCTYPE html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #fff;
+    }
+    
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    header {
+      padding: 60px 0 40px;
+      text-align: center;
+      border-bottom: 1px solid #eee;
+    }
+    
+    h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+      color: #111;
+    }
+    
+    .tagline {
+      font-size: 1.5em;
+      color: #666;
+      margin-bottom: 30px;
+    }
+    
+    .cta-button {
+      display: inline-block;
+      background: #238636;
+      color: white;
+      padding: 15px 30px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1em;
+      margin-top: 20px;
+    }
+    
+    .cta-button:hover {
+      background: #2ea043;
+    }
+    
+    section {
+      padding: 60px 0;
+      border-bottom: 1px solid #eee;
+    }
+    
+    h2 {
+      font-size: 2em;
+      margin-bottom: 20px;
+      color: #111;
+    }
+    
+    h3 {
+      font-size: 1.3em;
+      margin: 30px 0 15px;
+      color: #333;
+    }
+    
+    p {
+      margin-bottom: 15px;
+      font-size: 1.1em;
+    }
+    
+    .problem-box {
+      background: #fff5f5;
+      border-left: 4px solid #e53e3e;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    
+    .solution-box {
+      background: #f0fff4;
+      border-left: 4px solid #38a169;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    
+    code {
+      background: #f6f8fa;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: 'Monaco', 'Consolas', monospace;
+      font-size: 0.9em;
+    }
+    
+    pre {
+      background: #f6f8fa;
+      padding: 20px;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 20px 0;
+    }
+    
+    pre code {
+      background: none;
+      padding: 0;
+    }
+    
+    .architecture {
+      background: #f8f9fa;
+      padding: 30px;
+      border-radius: 8px;
+      margin: 30px 0;
+    }
+    
+    .pricing-box {
+      background: #1a1a2e;
+      color: white;
+      padding: 40px;
+      border-radius: 12px;
+      text-align: center;
+      margin: 40px 0;
+    }
+    
+    .pricing-box h3 {
+      color: white;
+      font-size: 1.8em;
+      margin-bottom: 15px;
+    }
+    
+    .price {
+      font-size: 3em;
+      font-weight: bold;
+      color: #4ade80;
+      margin: 20px 0;
+    }
+    
+    .features-list {
+      list-style: none;
+      margin: 30px 0;
+    }
+    
+    .features-list li {
+      padding: 10px 0;
+      font-size: 1.1em;
+    }
+    
+    .features-list li::before {
+      content: "✓ ";
+      color: #38a169;
+      font-weight: bold;
+    }
+    
+    .cost-breakdown {
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      padding: 25px;
+      border-radius: 8px;
+      margin: 30px 0;
+    }
+    
+    .cost-breakdown h3 {
+      color: #92400e;
+      margin-top: 0;
+    }
+    
+    footer {
+      padding: 40px 0;
+      text-align: center;
+      color: #666;
+    }
+    
+    .github-link {
+      color: #238636;
+      text-decoration: none;
+    }
+    
+    .github-link:hover {
+      text-decoration: underline;
+    }
+    
+    .highlight {
+      background: #fef3c7;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Renovate for AI Models</h1>
+      <p class="tagline">Never miss a model update. Auto-detect new LLM releases and create PRs.</p>
+      <a href="https://github.com/tomgranot/renovate-models" class="cta-button">View on GitHub</a>
+    </div>
+  </header>
+
+  <section>
+    <div class="container">
+      <h2>The Problem</h2>
+      <div class="problem-box">
+        <p>You're using <code>gpt-4-turbo</code> in production. OpenAI releases <code>gpt-4.5</code> with 32% better performance and 15% lower cost.</p>
+        <p><strong>You don't hear about it for 3 months.</strong></p>
+        <ul class="features-list">
+          <li>Competitors ship faster</li>
+          <li>You pay more for worse results</li>
+          <li>Sudden deprecation warnings break your app</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>The Solution</h2>
+      <div class="solution-box">
+        <p>Like Dependabot or Renovate, but for LLM models.</p>
+      </div>
+      
+      <pre><code># .renovate-models.yml
+version: 1
+sources:
+  - openai
+  - anthropic
+  - google
+
+rules:
+  openai/gpt-*:
+    updatePolicy: minor  # Auto-update minor versions</code></pre>
+
+      <h3>What Happens:</h3>
+      <ol style="font-size: 1.1em; line-height: 2;">
+        <li>GPT-4.5 drops</li>
+        <li>We detect it (within 1 hour)</li>
+        <li>Scan your repos for <code>gpt-4-turbo</code></li>
+        <li>Create PR: <code>chore: upgrade gpt-4-turbo → gpt-4.5</code></li>
+        <li>PR includes: diff, changelog, pricing delta, confidence score</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Architecture (Cheap to Run)</h2>
+      
+      <div class="architecture">
+        <pre style="background: transparent;">
+┌────────────────────────────────────────────┐
+│     Render / Railway ($5-20/month)          │
+│  ┌──────────┐ ┌──────────┐ ┌────────────┐  │
+│  │ Watcher  │ │ Registry │ │  Scanner   │  │
+│  │ Services │ │   DB     │ │  Engine    │  │
+│  └──────────┘ └──────────┘ └────────────┘  │
+│                                              │
+│  PostgreSQL (free tier) + Redis (free tier) │
+└────────────────────┬────────────────────────┘
+                     │ Webhooks
+                     ▼
+┌────────────────────────────────────────────┐
+│           GitHub App (Free)                 │
+│    Uses your GitHub App registration        │
+└────────────────────────────────────────────┘</pre>
+      </div>
+
+      <div class="cost-breakdown">
+        <h3>💰 Infrastructure Cost Breakdown</h3>
+        <p><strong>Total: $5-20/month on Render/Railway</strong></p>
+        <ul style="margin-top: 15px; font-size: 1.1em;">
+          <li><strong>Watcher:</strong> Serverless functions (free tier)</li>
+          <li><strong>Database:</strong> PostgreSQL (free tier - 500MB)</li>
+          <li><strong>Queue:</strong> Redis (free tier)</li>
+          <li><strong>GitHub App:</strong> Free (no hosting cost)</li>
+        </ul>
+        <p style="margin-top: 15px;">Scale up only when you have users. Start free.</p>
+      </div>
+
+      <h3>What You Need (All Free)</h3>
+      <ul class="features-list">
+        <li><strong>GitHub App credentials</strong> - Create at github.com/settings/apps</li>
+        <li><strong>Provider API keys</strong> - OpenAI, Anthropic, etc. (read-only, free tiers work)</li>
+        <li><strong>Render/Railway account</strong> - Start on free tier</li>
+      </ul>
+    </div>
+  </section>
+
+  <section style="background: #f8f9fa;">
+    <div class="container">
+      <h2>Why This Architecture?</h2>
+      
+      <h3>No GitHub Actions</h3>
+      <p>GitHub Actions has rate limits and isn't designed for long-running polling. Our architecture uses:</p>
+      <ul class="features-list">
+        <li>Always-on lightweight services</li>
+        <li>Proper job queues with Redis</li>
+        <li>Persistent PostgreSQL for model registry</li>
+        <li>Webhooks for instant GitHub integration</li>
+      </ul>
+
+      <h3>Provider Integrations</h3>
+      <p>Each LLM provider is different. We handle them all:</p>
+      <ul class="features-list">
+        <li><strong>OpenAI:</strong> /v1/models API + RSS feed</li>
+        <li><strong>Anthropic:</strong> Changelog RSS + model API</li>
+        <li><strong>Google:</strong> AI Studio release notes</li>
+        <li><strong>Groq:</strong> Models API + status page</li>
+        <li><strong>Mistral:</strong> API changelog</li>
+      </ul>
+
+      <h3>Risk-Aware Updates</h3>
+      <p>Not all updates are equal. We analyze:</p>
+      <ul class="features-list">
+        <li>Test coverage in your repo</li>
+        <li>Model usage complexity (simple vs chain vs agent)</li>
+        <li>Known breaking changes from changelogs</li>
+        <li>Confidence scoring before creating PRs</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="pricing-box">
+        <h3>Custom Features</h3>
+        <p style="font-size: 1.2em; margin-bottom: 20px;">This is the only paid tier. Everything else is free.</p>
+        <div class="price">$999/mo</div>
+        <p style="font-size: 1.1em; margin-bottom: 30px;">Need something specific? We'll build it.</p>
+        
+        <ul style="list-style: none; text-align: left; display: inline-block; font-size: 1.1em;">
+          <li style="padding: 8px 0;">✓ Custom provider integrations</li>
+          <li style="padding: 8px 0;">✓ Enterprise SSO</li>
+          <li style="padding: 8px 0;">✓ Self-hosted option</li>
+          <li style="padding: 8px 0;">✓ Custom risk rules</li>
+          <li style="padding: 8px 0;">✓ Slack/Discord bots</li>
+          <li style="padding: 8px 0;">✓ Whatever you need</li>
+        </ul>
+        
+        <p style="margin-top: 30px; font-size: 1em; opacity: 0.9;">
+          <strong>Money-back guarantee:</strong> If we can't build it reasonably, you get refunded.
+        </p>
+      </div>
+
+      <h3 style="text-align: center; margin-top: 40px;">Why This Model?</h3>
+      <p style="text-align: center; max-width: 600px; margin: 0 auto;">
+        Open source core = trust and adoption. Custom features pay the bills.
+        We want this to become the standard way teams manage LLM dependencies.
+      </p>
+    </div>
+  </section>
+
+  <section style="background: #f8f9fa;">
+    <div class="container">
+      <h2>Status</h2>
+      <p style="font-size: 1.2em;">🚧 <strong>In Development</strong> - Core functionality coming soon</p>
+      <p>Star the GitHub repo to get notified when it's ready.</p>
+      <div style="text-align: center; margin-top: 30px;">
+        <a href="https://github.com/tomgranot/renovate-models" class="cta-button">Star on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>Built with ❤️ by humans tired of missing model updates</p>
+      <p><a href="https://github.com/tomgranot/renovate-models" class="github-link">github.com/tomgranot/renovate-models</a></p>
+    </div>
+  </footer>
+</body>
 </html>
